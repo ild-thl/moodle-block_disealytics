@@ -252,7 +252,8 @@ class statistic_insights_view extends base_view {
                 $entry['readactions']['value'] = $indicatorvalue;
                 $generalindicators[] = $entry;
             } else if ($indicatortype === 'indicator:anywriteincourse') {
-                $indicatorvalue = get_string(self::TITLE . ($calculation->value == 0 ? '_anywriteincourse' : '_nowriteincourse'),
+                // Binary indicator: max value (1) = write action found, min value (-1) = none.
+                $indicatorvalue = get_string(self::TITLE . ($calculation->value > 0 ? '_anywriteincourse' : '_nowriteincourse'),
                         'block_disealytics');
                 $entry['anywriteincourse']['name'] = $indicatorname;
                 $entry['anywriteincourse']['value'] = $indicatorvalue;
